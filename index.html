@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#101019"/>
+  <title>ФАТУМ — рандомайзер стендов</title>
+  <meta name="description" content="Случайная колода стендов настольной игры ФАТУМ. Розыгрыш без повторов и фильтр по частям."/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="layout">
+    <header class="top">
+      <div class="kicker">НАСТОЛЬНАЯ ИГРА / ВЫБОР СТЕНДА</div>
+      <h1>ФАТУМ</h1>
+      <p class="tagline">Судьба предрешена? Осмелишься бросить ей вызов?</p>
+    </header>
+    <section class="main-panel">
+      <div class="inner-header"><span class="mini-icon">✧</span><span>КОЛОДА СТЕНДОВ</span><span class="subcount" id="totalLabel">—</span></div>
+      <div class="viewer">
+        <div class="stage" id="cardStage">
+          <div class="placeholder" id="placeholder"><div class="emblem">✦</div><strong>Выбери свою судьбу</strong><small>Нажми «Вытянуть карту» — и узнай, какой стенд достанется тебе.</small></div>
+          <img id="cardImage" alt="Случайно выбранная карта стенда" class="card-img" hidden/>
+        </div>
+        <div class="card-details"><div class="eyebrow" id="cardPart">Карта ещё не выбрана</div><div class="card-name" id="cardName">Твой ход</div></div>
+      </div>
+      <div class="controls">
+        <button class="primary" id="drawButton"><span>✦</span> Вытянуть карту</button>
+        <button class="secondary" id="resetButton">↻ Перемешать заново</button>
+      </div>
+      <div id="status" class="status" aria-live="polite">Колода готова.</div>
+    </section>
+    <aside class="side-panel">
+      <h2>Правила выдачи</h2>
+      <label class="field-title" for="seriesFilter">Выбрать часть</label>
+      <select id="seriesFilter"><option value="">Все части</option></select>
+      <label class="switch-row"><input type="checkbox" id="noRepeats" checked/> <span><b>Без повторов</b><small>Выбранная карта не выпадет снова до обновления колоды.</small></span></label>
+      <label class="switch-row"><input type="checkbox" id="includeAdvanced"/> <span><b>Включить высшие формы</b><small>По умолчанию исключены из обычной выдачи.</small></span></label>
+      <div class="info-separator"></div>
+      <h3>Состояние колоды</h3>
+      <div class="stats"><div><strong id="remaining">—</strong><small>Осталось</small></div><div><strong id="dealt">—</strong><small>Вытянуто</small></div><div><strong id="poolSize">—</strong><small>В наборе</small></div></div>
+      <div class="progress-rail"><div class="progress-fill" id="progress"></div></div>
+      <p class="hint">В колоду загружены изображения из твоего документа. Семь горизонтальных высших форм скрыты по умолчанию.</p>
+      <p class="hint tiny">Для постоянных изменений отредактируй <code>cards.js</code> и изображения в папке <code>assets</code>, затем опубликуй обновлённые файлы.</p>
+    </aside>
+    <footer>ФАТУМ · Рандомайзер стендов · Локальная версия, пригодная для GitHub Pages</footer>
+  </main>
+  <dialog id="zoomDialog" class="zoom-dialog"><button id="closeZoom" aria-label="Закрыть">✕</button><img id="zoomImage" alt="Увеличенная карта"/></dialog>
+  <script src="cards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
